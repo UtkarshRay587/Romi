@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Mosi</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #fde2e4, #e0f7fa);
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 380px;
+      height: 85vh;
+      background: white;
+      border-radius: 22px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      display: none;
+    }
+
+    h1 {
+      color: #ff4081;
+      font-size: 30px;
+      margin-top: 10px;
+      animation: fadeZoom 2s ease forwards;
+    }
+
+    @keyframes fadeZoom {
+      from { opacity: 0; transform: scale(0.7); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .scroll-text {
+      position: absolute;
+      bottom: -100%;
+      left: 20px;
+      right: 20px;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #333;
+      animation: scrollUp 24s linear forwards;
+    }
+
+    @keyframes scrollUp {
+      from { bottom: -100%; }
+      to { bottom: 30%; }
+    }
+
+    #openBtn {
+      display: none;
+      margin-top: 25px;
+      padding: 14px 34px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      background: #ff4081;
+      color: white;
+      cursor: pointer;
+      position: relative;
+    }
+
+    #prize {
+      display: none;
+      margin-top: 25px;
+      font-size: 18px;
+      color: #333;
+      animation: fadeIn 1.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+  <h1>🎉 Happy Birthday 🎉</h1>
+
+  <div class="scroll-text">
+    Today is a very special day, because it celebrates someone who holds a
+    truly important place in our family.
+
+    <br><br>
+    Mosi, you are not just a name or a relation — you are warmth, care,
+    guidance, and love. Your presence brings comfort, your words bring
+    peace, and your smile makes everything feel lighter.
+
+    <br><br>
+    You have always been someone whose love is felt quietly, deeply, and
+    sincerely. That kind of love is rare and precious.
+
+    <br><br>
+    On your birthday, I wish you good health, happiness, peace of mind,
+    and moments that make you smile just the way you make everyone else
+    smile.
+
+    <br><br>
+    This small surprise is just a little way of saying how special you are
+    to us, today and always.
+  </div>
+
+  <button id="openBtn">Open Prize 🎁</button>
+
+  <div id="prize">
+    🎊 Surprise! 🎊<br><br>
+    Your real gift is waiting for you 💝<br>
+    With lots of love and warm wishes 💖
+  </div>
+
+</div>
+
+<script>
+  const card = document.getElementById("card");
+  const btn = document.getElementById("openBtn");
+  const prize = document.getElementById("prize");
+
+  // Ask password FIRST
+  window.onload = () => {
+    const password = prompt(
+      "🔐 Password required\n\nHint: What is the combined age of your sister’s sons?"
+    );
+
+    if (password && password.trim() === "30") {
+      card.style.display = "block";
+
+      // Show button after scrolling ends
+      setTimeout(() => {
+        btn.style.display = "inline-block";
+      }, 24000);
+
+    } else {
+      alert("Wrong password 😊 Please refresh and try again.");
+    }
+  };
+
+  // Button playful movement
+  let moveCount = 0;
+  const maxMoves = Math.floor(Math.random() * 3) + 2;
+
+  btn.addEventListener("click", () => {
+    if (moveCount < maxMoves) {
+      const x = Math.random() * 160 - 80;
+      const y = Math.random() * 160 - 80;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+      moveCount++;
+    } else {
+      btn.style.display = "none";
+      prize.style.display = "block";
+    }
+  });
+</script>
+
+</body>
+</html>
